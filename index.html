@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIEmployee — Your First Hired Gun</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; background: #0a0a0a; color: #f5f5f5; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    .hero { padding: 100px 0 80px; text-align: center; background: radial-gradient(ellipse at top, #1a1a2e 0%, #0a0a0a 70%); }
+    .hero h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 20px; line-height: 1.1; }
+    .hero h1 span { background: linear-gradient(135deg, #00ff87, #60efff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1.25rem; color: #9ca3af; max-width: 600px; margin: 0 auto 40px; }
+    .hero .tagline { font-size: 1rem; color: #666; margin-bottom: 16px; font-style: italic; }
+    .btn { padding: 16px 32px; font-size: 1rem; font-weight: 600; border-radius: 8px; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; display: inline-block; }
+    .btn-primary { background: linear-gradient(135deg, #00ff87, #60efff); color: #000; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0, 255, 135, 0.3); }
+    .btn-secondary { background: #1f1f1f; color: #f5f5f5; border: 1px solid #333; }
+
+    .roles { padding: 80px 0; }
+    .section-title { text-align: center; margin-bottom: 60px; }
+    .section-title h2 { font-size: 2rem; margin-bottom: 12px; }
+    .section-title p { color: #9ca3af; }
+    .role-grid { display: grid; gap: 24px; }
+    .role-card { background: #111; border: 1px solid #222; border-radius: 16px; padding: 28px; transition: all 0.3s; }
+    .role-card:hover { border-color: #00ff87; transform: translateX(8px); }
+    .role-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .role-icon { width: 48px; height: 48px; background: linear-gradient(135deg, #00ff87, #60efff); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+    .role-name { font-size: 1.25rem; font-weight: 700; }
+    .role-desc { color: #9ca3af; margin-bottom: 16px; }
+    .role-tasks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .task-tag { background: #1a1a1a; border: 1px solid #333; padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; color: #9ca3af; }
+
+    .demo-section { padding: 60px 0; background: #0f0f0f; }
+    .demo-tabs { display: flex; gap: 12px; justify-content: center; margin-bottom: 32px; flex-wrap: wrap; }
+    .demo-tab { padding: 12px 24px; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+    .demo-tab.active { background: #00ff87; color: #000; border-color: #00ff87; }
+    .demo-box { background: #111; border: 1px solid #222; border-radius: 16px; padding: 0; max-width: 600px; margin: 0 auto; overflow: hidden; }
+    .demo-header { background: linear-gradient(135deg, #00ff87, #60efff); padding: 16px; display: flex; align-items: center; gap: 12px; }
+    .demo-avatar { width: 40px; height: 40px; background: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .demo-title { color: #000; font-weight: 600; }
+    .demo-sub { color: #333; font-size: 0.8rem; }
+    .demo-messages { padding: 20px; min-height: 200px; max-height: 200px; overflow-y: auto; background: #0a0a0a; }
+    .msg { margin-bottom: 16px; padding: 12px 16px; border-radius: 12px; max-width: 90%; font-size: 0.95rem; }
+    .msg-ai { background: #1a1a1a; border: 1px solid #333; margin-right: auto; }
+    .msg-user { background: linear-gradient(135deg, #00ff87, #60efff); color: #000; margin-left: auto; }
+    .msg-time { font-size: 0.7rem; color: #666; margin-top: 4px; }
+    .input-area { display: flex; gap: 10px; padding: 16px; background: #111; border-top: 1px solid #222; }
+    .chat-input { flex: 1; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 12px; color: #fff; font-size: 0.95rem; }
+    .chat-input:focus { outline: none; border-color: #00ff87; }
+    .btn-send { background: linear-gradient(135deg, #00ff87, #60efff); color: #000; padding: 12px 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+
+    .pricing { padding: 80px 0; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; max-width: 800px; margin: 0 auto; }
+    .price-card { background: #111; border: 1px solid #222; border-radius: 12px; padding: 32px; text-align: center; }
+    .price-card.featured { border-color: #00ff87; position: relative; }
+    .price-card.featured::before { content: "Most Popular"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #00ff87; color: #000; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+    .price { font-size: 2.5rem; font-weight: 700; color: #00ff87; }
+    .price span { font-size: 1rem; color: #666; }
+    .price-card ul { list-style: none; margin: 20px 0; text-align: left; }
+    .price-card li { padding: 8px 0; color: #9ca3af; font-size: 0.9rem; }
+    .price-card li::before { content: "✓"; color: #00ff87; margin-right: 10px; }
+
+    .cta-section { padding: 100px 0; text-align: center; background: radial-gradient(ellipse at bottom, #1a1a2e 0%, #0a0a0a 70%); }
+    .cta-section h2 { font-size: 2rem; margin-bottom: 16px; }
+    .cta-section p { color: #9ca3af; margin-bottom: 32px; }
+    footer { padding: 40px 0; text-align: center; border-top: 1px solid #222; color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="container">
+      <p class="tagline">"The employee I'd want texting me at 2 AM"</p>
+      <h1>Hire Your First<br><span>AI Employee</span></h1>
+      <p>A multi-role AI that handles support, IT, sales, and ops. No buzzwords. No corporate speak. Just gets shit done.</p>
+      <div class="cta-group">
+        <a href="#demo" class="btn btn-primary">Meet the Employee</a>
+        <a href="#pricing" class="btn btn-secondary">View Pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="roles" id="roles">
+    <div class="container">
+      <div class="section-title">
+        <h2>What It Does</h2>
+        <p>One employee. Four roles. Zero complaints.</p>
+      </div>
+      
+      <div class="role-grid">
+        <div class="role-card">
+          <div class="role-header">
+            <div class="role-icon">🎧</div>
+            <div class="role-name">Support Agent</div>
+          </div>
+          <p class="role-desc">Monitors support channels. Answers questions using knowledge base. Creates tickets for bugs. Sends follow-ups to cold leads.</p>
+          <div class="role-tasks">
+            <span class="task-tag">Reply to tickets</span>
+            <span class="task-tag">Create GitHub tickets</span>
+            <span class="task-tag">Follow up leads</span>
+            <span class="task-tag">Update CRM</span>
+          </div>
+        </div>
+        
+        <div class="role-card">
+          <div class="role-header">
+            <div class="role-icon">👨‍💻</div>
+            <div class="role-name">IT Support</div>
+          </div>
+          <p class="role-desc">Monitors error logs. Reads stack traces. Drafts PR fixes. Updates dependencies. Flags security issues.</p>
+          <div class="role-tasks">
+            <span class="task-tag">Check Sentry logs</span>
+            <span class="task-tag">Read stack traces</span>
+            <span class="task-tag">Draft fixes</span>
+            <span class="task-tag">Update deps</span>
+          </div>
+        </div>
+        
+        <div class="role-card">
+          <div class="role-header">
+            <div class="role-icon">📈</div>
+            <div class="role-name">Sales & Marketing</div>
+          </div>
+          <p class="role-desc">Enriches leads. Finds LinkedIn profiles. Monitors brand mentions. Drafts personalized outreach.</p>
+          <div class="role-tasks">
+            <span class="task-tag">Lead enrichment</span>
+            <span class="task-tag">Find contacts</span>
+            <span class="task-tag">Monitor mentions</span>
+            <span class="task-tag">Draft DMs</span>
+          </div>
+        </div>
+        
+        <div class="role-card">
+          <div class="role-header">
+            <div class="role-icon">⚙️</div>
+            <div class="role-name">Admin & Ops</div>
+          </div>
+          <p class="role-desc">Summarizes emails. Logs expenses. Schedules meetings. Reminds you of context before calls.</p>
+          <div class="role-tasks">
+            <span class="task-tag">Email summary</span>
+            <span class="task-tag">Log expenses</span>
+            <span class="task-tag">Prep meetings</span>
+            <span class="task-tag">Calendar ops</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="demo">
+    <div class="container">
+      <div class="section-title">
+        <h2>Meet Your Employee</h2>
+        <p>Talk to it. See how it works.</p>
+      </div>
+      
+      <div class="demo-tabs">
+        <div class="demo-tab active" onclick="switchRole('support')">Support</div>
+        <div class="demo-tab" onclick="switchRole('sales')">Sales</div>
+        <div class="demo-tab" onclick="switchRole('it')">IT</div>
+        <div class="demo-tab" onclick="switchRole('admin')">Admin</div>
+      </div>
+      
+      <div class="demo-box">
+        <div class="demo-header">
+          <div class="demo-avatar">🤖</div>
+          <div>
+            <div class="demo-title">AI Employee</div>
+            <div class="demo-sub">Online now</div>
+          </div>
+        </div>
+        <div class="demo-messages" id="demoMessages">
+          <div class="msg msg-ai" id="welcomeMsg">
+            👋 Hey. I'm your new employee.
+            <br><br>I'll handle support, IT, sales, and ops. You tell me what to do, I do it. Simple.
+            <br><br>What do you need?
+            <div class="msg-time">Just now</div>
+          </div>
+        </div>
+        <div class="input-area">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Ask anything..." onkeypress="handleKeyPress(event)">
+          <button class="btn-send" onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-title"><h2>Pricing</h2><p>Less than a minimum wage employee. Way more useful.</p></div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Starter</h3>
+          <div class="price">$197<span>/mo</span></div>
+          <ul><li>1 role (your choice)</li><li>Support or Sales</li><li>50 interactions/day</li><li>Email support</li></ul>
+          <a href="#" class="btn btn-secondary">Get Started</a>
+        </div>
+        <div class="price-card featured">
+          <h3>Pro</h3>
+          <div class="price">$397<span>/mo</span></div>
+          <ul><li>All 4 roles</li><li>Unlimited interactions</li><li>CRM integration</li><li>Priority support</li></ul>
+          <a href="#" class="btn btn-primary">Start Free Trial</a>
+        </div>
+        <div class="price-card">
+          <h3>Enterprise</h3>
+          <div class="price">$797<span>/mo</span></div>
+          <ul><li>Custom training</li><li>Your data/knowledge</li><li>API access</li><li>Dedicated manager</li></ul>
+          <a href="#" class="btn btn-secondary">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Hire?</h2>
+      <p>Your first employee. Available 24/7. Doesn't call in sick.</p>
+      <a href="#demo" class="btn btn-primary">Talk to It First</a>
+    </div>
+  </section>
+
+  <footer><div class="container"><p>© 2026 AIEmployee. The teammate you actually want.</p></div></footer>
+
+  <script>
+    const chatMessages = document.getElementById('demoMessages');
+    const chatInput = document.getElementById('chatInput');
+    let currentRole = 'support';
+    
+    const roleGreetings = {
+      support: "Got a customer issue? I'll handle it. Or you need me to do something else?",
+      sales: "Need me to find leads, enrich contacts, or draft some outreach?",
+      it: "Something broken? I'll check the logs, read the traces, and draft a fix.",
+      admin: "Need me to summarize emails, prep for a meeting, or log some expenses?"
+    };
+    
+    const responses = {
+      support: [
+        "Got it. I'll draft a response and ping you for approval before sending.",
+        "Creating a ticket now. Tagged the engineer in Slack.",
+        "Lead hasn't replied in 3 days? I'll send a follow-up."
+      ],
+      sales: [
+        "Found their LinkedIn. Here's a potential icebreaker: 'Hey [Name], noticed you're [role] at [Company] — we helped [similar company] do [result]. Might be relevant.'",
+        "Someone just mentioned [YourBrand] on Twitter. Want me to jump in with a helpful reply?"
+      ],
+      it: [
+        "Checked Sentry. Same error happening repeatedly. Reading the stack trace now... looks like a null pointer in the payment handler.",
+        "Dependencies are 3 versions out. I'll open a PR to update them."
+      ],
+      admin: [
+        "Three emails need replies today: [1] Client X - contract question, [2] Vendor Y - invoice, [3] Partner Z - meeting request.",
+        "Logged that receipt to the expense sheet. You're $47.32 in for the month.",
+        "Meeting with Client in 1 hour. Last 3 interactions: They wanted timeline, asked for discount, signed contract."
+      ],
+      default: [
+        "Copy that. I'll add it to the queue.",
+        "On it. Anything else?",
+        "Got it. I'll handle that now."
+      ]
+    };
+    
+    function detectIntent(text) {
+      const lower = text.toLowerCase();
+      if (lower.includes('support') || lower.includes('customer') || lower.includes('ticket') || lower.includes('bug')) return 'support';
+      if (lower.includes('lead') || lower.includes('sales') || lower.includes('outreach') || lower.includes('linkedin')) return 'sales';
+      if (lower.includes('error') || lower.includes('bug') || lower.includes('fix') || lower.includes('log') || lower.includes('sentry')) return 'it';
+      if (lower.includes('email') || lower.includes('expense') || lower.includes('meeting') || lower.includes('calendar') || lower.includes('schedule')) return 'admin';
+      return 'default';
+    }
+    
+    function switchRole(role) {
+      currentRole = role;
+      document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('welcomeMsg').innerHTML = roleGreetings[role] + '<div class="msg-time">Just now</div>';
+    }
+    
+    function addMessage(text, isAI = true) {
+      const div = document.createElement('div');
+      div.className = `msg ${isAI ? 'msg-ai' : 'msg-user'}`;
+      div.innerHTML = `${isAI ? '🤖 ' : ''}${text.replace(/\n/g, '<br>')}<div class="msg-time">Just now</div>`;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addMessage(text, false);
+      chatInput.value = '';
+      
+      setTimeout(() => {
+        const intent = detectIntent(text);
+        const possible = responses[intent] || responses.default;
+        addMessage(possible[Math.floor(Math.random() * possible.length)]);
+      }, 600);
+    }
+    
+    function handleKeyPress(e) { if (e.key === 'Enter') sendMessage(); }
+  </script>
+</body>
+</html>
